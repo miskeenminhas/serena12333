@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 100% 98%;
+    --foreground: 220 20% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 20%;
+
+    --primary: 350 100% 80%;
+    --primary-foreground: 220 20% 15%;
+
+    --secondary: 200 100% 85%;
+    --secondary-foreground: 220 20% 15%;
+
+    --accent: 350 80% 75%;
+    --accent-foreground: 220 20% 15%;
+
+    --muted: 210 30% 95%;
+    --muted-foreground: 220 10% 50%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 90%;
+    --input: 210 30% 90%;
+    --ring: 350 100% 80%;
+
+    --radius: 1rem;
+
+    /* Custom colors */
+    --pink-soft: 350 100% 88%;
+    --pink-deep: 350 80% 65%;
+    --blue-soft: 200 100% 90%;
+    --blue-deep: 200 80% 70%;
+    --gradient-pink-blue: linear-gradient(135deg, hsl(350 100% 85%) 0%, hsl(200 100% 85%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(350 100% 92%) 0%, hsl(200 100% 92%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(350 50% 98%) 100%);
+    --shadow-soft: 0 10px 40px -10px hsl(350 50% 70% / 0.3);
+    --shadow-glow: 0 0 60px hsl(350 100% 80% / 0.4);
+  }
+
+  .dark {
+    --background: 220 30% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 30% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 30% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 350 100% 75%;
+    --primary-foreground: 220 30% 10%;
+
+    --secondary: 200 80% 70%;
+    --secondary-foreground: 220 30% 10%;
+
+    --accent: 350 70% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 210 20% 60%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 350 100% 75%;
+
+    --pink-soft: 350 60% 25%;
+    --pink-deep: 350 80% 55%;
+    --blue-soft: 200 60% 25%;
+    --blue-deep: 200 80% 60%;
+    --gradient-pink-blue: linear-gradient(135deg, hsl(350 60% 20%) 0%, hsl(200 60% 20%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(350 40% 12%) 0%, hsl(200 40% 12%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 30% 14%) 0%, hsl(350 20% 12%) 100%);
+    --shadow-soft: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 60px hsl(350 100% 50% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-bg {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-text {
+    background: var(--gradient-pink-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glass {
+    backdrop-filter: blur(20px);
+    background: hsl(0 0% 100% / 0.8);
+  }
+
+  .dark .glass {
+    background: hsl(220 30% 10% / 0.8);
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-bounce-soft {
+  animation: bounce-soft 2s ease-in-out infinite;
+}
+
+/* Stagger animations */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
